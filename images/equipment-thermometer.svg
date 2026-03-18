@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">Thermometer</title>
+  <desc id="desc">Illustration of a digital thermometer in soft pink healthcare colors.</desc>
+  <rect width="800" height="600" rx="36" fill="#fff7fb"/>
+  <circle cx="400" cy="300" r="180" fill="#fde6ef"/>
+  <rect x="360" y="120" width="80" height="250" rx="40" fill="#ffffff" stroke="#f6a5c0" stroke-width="14"/>
+  <circle cx="400" cy="420" r="74" fill="#f6a5c0"/>
+  <rect x="388" y="165" width="24" height="210" rx="12" fill="#f28cb1"/>
+  <text x="280" y="525" font-family="Poppins, Arial, sans-serif" font-size="54" fill="#c84d7a" font-weight="700">36.8°C</text>
+</svg>

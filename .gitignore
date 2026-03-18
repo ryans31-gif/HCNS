@@ -1,0 +1,95 @@
+# HCNS - Git Ignore Configuration
+# Prevents sensitive data from being committed to version control
+
+# Environment Variables & Secrets
+.env
+.env.local
+.env.*.local
+.env.production
+
+# Configuration Files (if they contain real API keys)
+js/config.js
+
+# Operating System
+.DS_Store
+Thumbs.db
+.AppleDouble
+.LSOverride
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.sublime-project
+.sublime-workspace
+*.code-workspace
+.emacs.desktop
+
+# Node & Package Management
+node_modules/
+package-lock.json
+yarn.lock
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+*.err
+
+# Temporary Files
+temp/
+tmp/
+*.tmp
+.cache
+
+# Test & Coverage
+coverage/
+.nyc_output/
+
+# Backup Files
+*.bak
+*.backup
+*~
+*.swp
+
+# OS Specific
+.Spotlight-V100
+.Trashes
+._*
+.env.*.local
+
+# Database (if added in future)
+*.db
+*.sqlite
+*.sqlite3
+
+# Build Artifacts
+dist/
+build/
+.next/
+.nuxt/
+
+# IDE Settings (keep .editorconfig, exclude others)
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/*
+*.iml
+
+# Development
+.DS_Store
+.env.development
+
+# Production Build (if minified)
+css/tailwind.min.css
+js/main.min.js
+js/booking.min.js
+
+# Sensitive Documentation
+PRIVATE.md
+NOTES.md
+secrets.txt

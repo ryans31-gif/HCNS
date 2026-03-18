@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HCNS Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../css/custom.css">
+  <script src="https://kit.fontawesome.com/7c6f123456.js" crossorigin="anonymous"></script>
+</head>
+<body class="bg-soft text-slate-800">
+  <header class="bg-white/90 backdrop-blur shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="../images/favicon.svg" class="h-10 w-10" alt="HCNS">
+        <div>
+          <p class="font-semibold text-lg text-rose-500">HCNS Admin</p>
+          <p class="text-xs text-slate-500">Local dashboard</p>
+        </div>
+      </div>
+      <a href="../index.html" class="btn-outline px-4 py-2 rounded-full font-semibold">Back to site</a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-10">
+    <div id="guard" class="admin-guard">
+      <div class="glass-card p-6 rounded-2xl shadow-soft w-full max-w-sm">
+        <h1 class="text-xl font-semibold text-slate-800 mb-2">Admin Access</h1>
+        <p class="text-sm text-slate-600 mb-2">Enter the admin passphrase defined in <code>js/config.js</code>. Up to 5 attempts before a short lock.</p>
+        <input type="password" id="passphrase-input" class="w-full rounded-xl border border-rose-100 px-4 py-3 focus:ring-2 focus:ring-rose-300 mb-3" placeholder="Passphrase">
+        <button id="unlock-btn" class="btn-primary w-full py-3 rounded-xl font-semibold">Unlock Dashboard</button>
+        <p id="guard-status" class="text-sm text-rose-600 mt-2"></p>
+      </div>
+    </div>
+
+    <div class="space-y-10">
+      <section>
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-2xl font-bold text-slate-800">Bookings</h2>
+          <div class="flex gap-3">
+            <input id="bookings-filter" type="text" placeholder="Filter by phone or name" class="rounded-xl border border-rose-100 px-3 py-2 text-sm">
+            <button id="clear-bookings" class="btn-outline px-3 py-2 rounded-xl text-sm">Clear</button>
+          </div>
+        </div>
+        <div class="overflow-auto glass-card rounded-2xl shadow-soft">
+          <table class="min-w-full text-sm">
+            <thead class="bg-light text-rose-600">
+              <tr>
+                <th class="text-left px-4 py-2">Name</th>
+                <th class="text-left px-4 py-2">Phone</th>
+                <th class="text-left px-4 py-2">Location</th>
+                <th class="text-left px-4 py-2">Service</th>
+                <th class="text-left px-4 py-2">Date</th>
+                <th class="text-left px-4 py-2">Time</th>
+                <th class="text-left px-4 py-2">Notes</th>
+              </tr>
+            </thead>
+            <tbody id="bookings-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-2xl font-bold text-slate-800">Messages</h2>
+          <div class="flex gap-3">
+            <input id="messages-filter" type="text" placeholder="Filter by phone or name" class="rounded-xl border border-rose-100 px-3 py-2 text-sm">
+            <button id="clear-messages" class="btn-outline px-3 py-2 rounded-xl text-sm">Clear</button>
+          </div>
+        </div>
+        <div class="overflow-auto glass-card rounded-2xl shadow-soft">
+          <table class="min-w-full text-sm">
+            <thead class="bg-light text-rose-600">
+              <tr>
+                <th class="text-left px-4 py-2">Name</th>
+                <th class="text-left px-4 py-2">Phone</th>
+                <th class="text-left px-4 py-2">Message</th>
+                <th class="text-left px-4 py-2">Timestamp</th>
+              </tr>
+            </thead>
+            <tbody id="messages-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-2xl font-bold text-slate-800">Payments</h2>
+          <div class="flex gap-3">
+            <input id="payments-filter" type="text" placeholder="Filter by phone or name" class="rounded-xl border border-rose-100 px-3 py-2 text-sm">
+            <button id="clear-payments" class="btn-outline px-3 py-2 rounded-xl text-sm">Clear</button>
+          </div>
+        </div>
+        <div class="overflow-auto glass-card rounded-2xl shadow-soft">
+          <table class="min-w-full text-sm">
+            <thead class="bg-light text-rose-600">
+              <tr>
+                <th class="text-left px-4 py-2">Name</th>
+                <th class="text-left px-4 py-2">Phone</th>
+                <th class="text-left px-4 py-2">Service</th>
+                <th class="text-left px-4 py-2">Amount</th>
+                <th class="text-left px-4 py-2">Channel</th>
+                <th class="text-left px-4 py-2">Reference</th>
+                <th class="text-left px-4 py-2">Timestamp</th>
+              </tr>
+            </thead>
+            <tbody id="payments-table"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

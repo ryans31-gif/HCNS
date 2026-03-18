@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HCNS Payments | Mobile Money & Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../css/custom.css">
+  <script src="https://kit.fontawesome.com/7c6f123456.js" crossorigin="anonymous"></script>
+  <script src="https://checkout.flutterwave.com/v3.js"></script>
+</head>
+<body class="bg-soft text-slate-800">
+  <header class="bg-white/90 backdrop-blur shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-3">
+        <img src="../images/favicon.svg" class="h-10 w-10" alt="HCNS">
+        <div>
+          <p class="font-semibold text-lg text-rose-500">HCNS Payments</p>
+          <p class="text-xs text-slate-500">Mobile Money & Cards</p>
+        </div>
+      </a>
+      <a href="../index.html#booking" class="btn-outline px-4 py-2 rounded-full font-semibold">Back to Booking</a>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-12">
+    <div class="glass-card rounded-3xl p-8 shadow-soft">
+      <h1 class="text-3xl font-bold text-slate-800 mb-2">Pay for Home Nursing Services</h1>
+      <p class="text-slate-600 mb-6">Secure checkout via Flutterwave (test mode). Supports MTN/Airtel Money and Visa/Mastercard.</p>
+      <form id="payment-form" class="grid md:grid-cols-2 gap-4">
+        <input type="text" name="name" placeholder="Full Name" class="w-full rounded-xl border border-rose-100 px-4 py-3 focus:ring-2 focus:ring-rose-300" required>
+        <input type="tel" name="phone" placeholder="Phone Number" class="w-full rounded-xl border border-rose-100 px-4 py-3 focus:ring-2 focus:ring-rose-300" required>
+        <input type="number" min="10000" step="1000" name="amount" placeholder="Amount (UGX)" class="w-full rounded-xl border border-rose-100 px-4 py-3 focus:ring-2 focus:ring-rose-300" required>
+        <select name="service" class="w-full rounded-xl border border-rose-100 px-4 py-3 focus:ring-2 focus:ring-rose-300" required>
+          <option value="">Service</option>
+          <option>In-home patient care</option>
+          <option>Medication administration</option>
+          <option>Wound dressing and wound care</option>
+          <option>Vital signs monitoring</option>
+          <option>Elderly care assistance</option>
+          <option>Post-surgical care</option>
+          <option>Delivery of medicines</option>
+        </select>
+        <div class="md:col-span-2 grid sm:grid-cols-2 gap-3 mt-2">
+          <button type="button" id="pay-momo" class="btn-primary w-full py-3 rounded-xl font-semibold flex items-center justify-center gap-2"><i class="fas fa-mobile-alt"></i>Pay with Mobile Money</button>
+          <button type="button" id="pay-card" class="btn-outline w-full py-3 rounded-xl font-semibold flex items-center justify-center gap-2"><i class="fas fa-credit-card"></i>Pay with Card</button>
+        </div>
+        <p class="md:col-span-2 text-sm text-slate-500">Test tips: Use Flutterwave test keys. For Mobile Money use MTN 256772123456 with OTP 123456; for card use 4242 4242 4242 4242, any future expiry, CVV 123.</p>
+        <p id="payment-status" class="md:col-span-2 text-sm text-green-700 font-semibold"></p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="bg-rose-50 py-6">
+    <div class="max-w-4xl mx-auto px-4 text-sm text-slate-700 flex items-center justify-between">
+      <p>© <span id="year"></span> HCNS</p>
+      <a href="../pages/admin.html" class="hover:text-rose-500">Admin Dashboard</a>
+    </div>
+  </footer>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/payment.js"></script>
+</body>
+</html>

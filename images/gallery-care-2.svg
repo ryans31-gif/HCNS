@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" role="img" aria-labelledby="title desc">
+  <title id="title">Vitals monitoring</title>
+  <desc id="desc">Illustration of home vitals monitoring care.</desc>
+  <rect width="900" height="700" rx="40" fill="#fff7fb"/>
+  <rect x="120" y="130" width="660" height="430" rx="46" fill="#ffffff"/>
+  <rect x="180" y="210" width="220" height="170" rx="28" fill="#fde6ef"/>
+  <rect x="460" y="210" width="180" height="140" rx="22" fill="#1f2937"/>
+  <text x="492" y="292" font-family="Poppins, Arial, sans-serif" font-size="54" fill="#93c5fd" font-weight="700">97</text>
+  <circle cx="675" cy="255" r="48" fill="#f6a5c0"/>
+  <path d="M215 468c70-64 142-83 214-58 30 10 67 29 112 29 57 0 108-28 154-82" fill="none" stroke="#f28cb1" stroke-width="18" stroke-linecap="round"/>
+  <text x="180" y="170" font-family="Poppins, Arial, sans-serif" font-size="38" fill="#c84d7a" font-weight="700">Monitoring at home</text>
+</svg>
